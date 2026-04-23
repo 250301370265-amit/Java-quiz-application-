@@ -1,0 +1,468 @@
+import java.awt.*;
+import javax.swing.*;
+import java.awt.event.*;
+
+public class Logins extends JFrame implements ActionListener {
+    Image myImage;
+    Button enter, next;
+    JTextField tName;
+
+    Logins() {
+        getContentPane().setBackground(Color.white);
+        setSize(1400, 700);
+        setLocation(00, 00);
+        setLayout(null);
+
+        ImageIcon icon = new ImageIcon(getClass().getResource("/images/login.png"));
+        myImage = icon.getImage();
+
+        Panel p = new Panel() {
+            public void paint(Graphics g) {
+                super.paint(g);
+                if (myImage != null) {
+                    g.drawImage(myImage, 0, 0, 600, 700, this);
+                }
+            }
+        };
+
+        p.setLayout(null);
+        p.setBounds(0, 0, 1400, 700);
+
+        Label heading = new Label("Quizee");
+        heading.setFont(new Font("Comic Sans MS", Font.BOLD|Font.ITALIC, 70));
+        heading.setForeground(Color.orange);
+        heading.setBounds(850, 60, 300, 55);
+        p.add(heading);
+
+        Label name = new Label("Enter your Name:");
+        name.setBounds(800, 160, 200, 40);
+        name.setFont(new Font("Times New Roman", Font.BOLD, 20));
+        name.setForeground(Color.blue);
+        p.add(name);
+
+        tName = new JTextField();
+        tName.setBounds(800, 210, 300, 30);
+        tName.setBackground(Color.LIGHT_GRAY);
+        tName.setBorder(null);
+        p.add(tName);
+
+        enter = new Button("Read the Rules");
+        enter.setBounds(750, 260, 150, 40);
+        enter.addActionListener(this);
+        enter.setBackground(Color.YELLOW);
+        p.add(enter);
+
+        next = new Button("Start");
+        next.setBounds(1050, 260, 150, 40);
+        next.addActionListener(this);
+        next.setBackground(Color.GREEN);
+        p.add(next);
+
+        add(p);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                System.exit(0);
+            }
+        });
+
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == enter) {
+            setVisible(false);
+            new Ruless();
+        }
+        if (e.getSource() == next) {
+            String userName = tName.getText();
+            setVisible(false);
+            new Questions(userName);
+        }
+    }
+
+    public static void main(String[] args) {
+        new Logins();
+    }
+}
+
+class Ruless extends Frame {
+    Ruless() {
+        setLayout(null);
+        setSize(1400, 800);
+        setLocation(0, 0);
+        setBackground(Color.white);
+
+        Label rule = new Label("The rules are...");
+        rule.setFont(new Font("Serif", Font.BOLD, 40));
+        rule.setBounds(100, 250, 900, 50);
+        add(rule);
+
+        JTextArea rulesss = new JTextArea();
+        rulesss.setBounds(100, 300, 900, 300);
+        rulesss.setText(
+                "1. Read the questions thoroughly.\n2. You have 15 seconds to answer.\n3. No negative marking.\n4.As the timer runs out, the current question will be skipped.\n5.You have one lifeline button which can be used only once.");
+        rulesss.setFont(new Font("Serif", Font.PLAIN, 20));
+        rulesss.setBorder(null);
+        add(rulesss);
+
+        Button back = new Button("Back");
+        back.setBounds(100, 600, 100, 40);
+        add(back);
+
+        back.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                setVisible(false);
+                new Logins();
+            }
+        });
+
+        ImageIcon i2 = new ImageIcon(getClass().getResource("/images/p085mwhc.png"));
+        JLabel img = new JLabel(i2);
+        img.setBounds(200, 50, 1000, 200);
+        add(img);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                System.exit(0);
+            }
+        });
+
+        setVisible(true);
+    }
+}
+
+class Questions extends JFrame implements ActionListener {
+    String[][] questions = new String[10][5];
+    String[][] answers = new String[10][2];
+    String useranswers[][] = new String[10][1];
+    JLabel qno, question;
+    JRadioButton opt1, opt2, opt3, opt4;
+    ButtonGroup groupoptions;
+    JButton nextt, lifeLine, submit;
+
+    public static int timer = 15;
+    public static int ans_given = 0;
+    public static int count = 0;
+    public static int score = 0;
+
+    String userName;
+
+    Questions(String userName) {
+        this.userName = userName;
+        setBounds(0, 0, 1400, 850);
+        getContentPane().setBackground(Color.white);
+        setLayout(null);
+
+        ImageIcon i1 = new ImageIcon(getClass().getResource("/images/blog-1.png"));
+        JLabel images = new JLabel(i1);
+        images.setBounds(0, 0, 1440, 202);
+        add(images);
+
+        qno = new JLabel("1.");
+        qno.setBounds(100, 300, 50, 30);
+        add(qno);
+
+        question = new JLabel();
+        question.setBounds(150, 300, 900, 30);
+        add(question);
+
+        questions[0][0] = "Who was the developer of Java language?";
+        questions[0][1] = "Mark Zuckerburg";
+        questions[0][2] = "Bill Gates";
+        questions[0][3] = "Steve Jobs";
+        questions[0][4] = "James Gosling";
+
+        questions[1][0] = "what language was used to create Android?";
+        questions[1][1] = "C++";
+        questions[1][2] = "Java";
+        questions[1][3] = "C";
+        questions[1][4] = "Python";
+
+        questions[2][0] = "Which is not a programming language?";
+        questions[2][1] = "Java";
+        questions[2][2] = "Java Script";
+        questions[2][3] = "Swift";
+        questions[2][4] = "HTML";
+
+        questions[3][0] = "A translator that converts high-level code into machine code line-by-line is called as";
+        questions[3][1] = "Compiler";
+        questions[3][2] = "Interpreter";
+        questions[3][3] = "Assembler";
+        questions[3][4] = "Translator";
+
+        questions[4][0] = "Who is known as the father of C programming?";
+        questions[4][1] = "Bjarne Stroustrup";
+        questions[4][2] = "James Gosling";
+        questions[4][3] = "Steve Jobs";
+        questions[4][4] = "Dennis Ritchie";
+
+        questions[5][0] = "In C programming, which symbol is known as preprocessor directive?";
+        questions[5][1] = "%";
+        questions[5][2] = "#";
+        questions[5][3] = "@";
+        questions[5][4] = "&";
+
+        questions[6][0] = "What is the first step in program development process?";
+        questions[6][1] = "Coding";
+        questions[6][2] = "Debugging";
+        questions[6][3] = "Problem Definition";
+        questions[6][4] = "Compiling";
+
+        questions[7][0] = "What is the most widely used programming language for web development?";
+        questions[7][1] = "Python";
+        questions[7][2] = "Java";
+        questions[7][3] = "Java Script";
+        questions[7][4] = "C";
+
+        questions[8][0] = "What is the oldest programming language that's still in use?";
+        questions[8][1] = "FORTRAN";
+        questions[8][2] = "COBOL";
+        questions[8][3] = "Python";
+        questions[8][4] = "Java";
+
+        questions[9][0] = "Which language is best for developing mobile apps for android";
+        questions[9][1] = "Swift";
+        questions[9][2] = "Kotlin";
+        questions[9][3] = "Ruby";
+        questions[9][4] = "C++";
+
+        answers[0][1] = "James Gosling";
+        answers[1][1] = "Java";
+        answers[2][1] = "HTML";
+        answers[3][1] = "Interpreter";
+        answers[4][1] = "Dennis Ritchie";
+        answers[5][1] = "#";
+        answers[6][1] = "Problem Definition";
+        answers[7][1] = "Java Script";
+        answers[8][1] = "FORTRAN";
+        answers[9][1] = "Kotlin";
+
+        opt1 = new JRadioButton("Option 1");
+        opt1.setBounds(170, 350, 700, 60);
+        opt1.setBackground(Color.white);
+        add(opt1);
+        opt2 = new JRadioButton("Option 2");
+        opt2.setBounds(170, 400, 700, 60);
+        opt2.setBackground(Color.white);
+        add(opt2);
+        opt3 = new JRadioButton("Option 3");
+        opt3.setBounds(170, 450, 700, 60);
+        opt3.setBackground(Color.white);
+        add(opt3);
+        opt4 = new JRadioButton("Option 4");
+        opt4.setBounds(170, 500, 700, 60);
+        opt4.setBackground(Color.white);
+        add(opt4);
+
+        groupoptions = new ButtonGroup();
+        groupoptions.add(opt1);
+        groupoptions.add(opt2);
+        groupoptions.add(opt3);
+        groupoptions.add(opt4);
+
+        nextt = new JButton("Next");
+        nextt.setBounds(1030, 500, 200, 40);
+        nextt.setFont(new Font("Serif", Font.BOLD, 25));
+        nextt.setBackground(new Color(30, 144, 255));
+        nextt.setBackground(Color.orange);
+        nextt.addActionListener(this);
+        add(nextt);
+
+        lifeLine = new JButton("50-50 lifeline");
+        lifeLine.setBounds(1030, 550, 200, 40);
+        lifeLine.setFont(new Font("Serif", Font.BOLD, 25));
+        lifeLine.setBackground(Color.PINK);
+        lifeLine.addActionListener(this);
+        add(lifeLine);
+
+        submit = new JButton("Submit");
+        submit.setBounds(500, 600, 200, 40);
+        submit.setFont(new Font("Serif", Font.BOLD, 25));
+        submit.setBackground(Color.green);
+        submit.addActionListener(this);
+        submit.setEnabled(false);
+        add(submit);
+
+        start(count);
+
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent ae) {
+        if (ae.getSource() == nextt) {
+            repaint();
+            opt1.setEnabled(true);
+            opt2.setEnabled(true);
+            opt3.setEnabled(true);
+            opt4.setEnabled(true);
+            ans_given = 1;
+
+            if (groupoptions.getSelection() == null) {
+                useranswers[count][0] = "";
+            } else {
+
+                useranswers[count][0] = groupoptions.getSelection().getActionCommand();
+            }
+            if (count == 8) {
+                nextt.setEnabled(false);
+                submit.setEnabled(true);
+            }
+            count++;
+            start(count);
+        }
+
+        else if (ae.getSource() == lifeLine) {
+            if (count == 0 || count == 1 || count == 2 || count == 3 || count == 4 || count == 5
+                    || count == 9) {
+                opt1.setEnabled(false);
+                opt3.setEnabled(false);
+            } else {
+                opt2.setEnabled(false);
+                opt4.setEnabled(false);
+            }
+            lifeLine.setEnabled(false);
+        }
+
+        else {
+            ans_given = 1;
+            if (groupoptions.getSelection() == null) {
+                useranswers[count][0] = "";
+            } else {
+
+                useranswers[count][0] = groupoptions.getSelection().getActionCommand();
+            }
+            for (int i = 0; i < useranswers.length; i++) {
+                if (useranswers[i][0].equals(answers[i][1])) {
+                    score += 10;
+                }
+            }
+            setVisible(false);
+            new Score(userName, score);
+        }
+    }
+
+    public void paint(Graphics g) {
+        super.paint(g);
+
+        String time = "Time left  " + timer + " sec";
+        g.setColor(Color.RED);
+        g.setFont(new Font("Tahoma", Font.BOLD, 25));
+
+        if (timer > 0) {
+            g.drawString(time, 1000, 300);
+        } else {
+            g.drawString("Timesup!!", 1000, 300);
+        }
+        timer--;
+        try {
+            Thread.sleep(1000);
+            repaint();
+        } catch (Exception o) {
+            o.printStackTrace();
+        }
+        if (ans_given == 1) {
+            ans_given = 0;
+            timer = 15;
+        } else if (timer < 0) {
+            timer = 15;
+            opt1.setEnabled(true);
+            opt2.setEnabled(true);
+            opt3.setEnabled(true);
+            opt4.setEnabled(true);
+
+            if (count == 8) {
+                nextt.setEnabled(false);
+                submit.setEnabled(true);
+            }
+            if (count == 9) {
+                ;
+                if (groupoptions.getSelection() == null) {
+                    useranswers[count][0] = "";
+                } else {
+
+                    useranswers[count][0] = groupoptions.getSelection().getActionCommand();
+                }
+                for (int i = 0; i < useranswers.length; i++) {
+                    if (useranswers[i][0].equals(answers[i][1])) {
+                        score += 10;
+                    }
+                }
+                setVisible(false);
+            }
+
+            else {
+                if (groupoptions.getSelection() == null) {
+                    useranswers[count][0] = "";
+                } else {
+
+                    useranswers[count][0] = groupoptions.getSelection().getActionCommand();
+                }
+                count++;
+                start(count);
+            }
+        }
+    }
+
+    public void start(int count) {
+        qno.setText((count + 1) + ". ");
+        question.setText(questions[count][0]);
+        opt1.setText(questions[count][1]);
+        opt1.setActionCommand(questions[count][1]);
+
+        opt2.setText(questions[count][2]);
+        opt2.setActionCommand(questions[count][2]);
+
+        opt3.setText(questions[count][3]);
+        opt3.setActionCommand(questions[count][3]);
+
+        opt4.setText(questions[count][4]);
+        opt4.setActionCommand(questions[count][4]);
+    }
+}
+
+class Score extends JFrame implements ActionListener {
+    Score(String userName, int score) {
+        setBounds(0, 0, 1400, 950);
+        setBackground(Color.white);
+        setLayout(null);
+
+        ImageIcon i3 = new ImageIcon(getClass().getResource("/images/score.png"));
+        Image img = i3.getImage().getScaledInstance(600, 700, Image.SCALE_SMOOTH);
+        ;
+        ImageIcon i4 = new ImageIcon(img);
+
+        JLabel images2 = new JLabel(i4);
+        images2.setBounds(0, 0, 600, 700);
+        add(images2);
+
+        JLabel concl = new JLabel("Thank You for playing");
+        concl.setBounds(700, 100, 500, 50);
+        concl.setFont(new Font("Serif", Font.ITALIC | Font.BOLD, 44));
+        add(concl);
+
+        JLabel scored = new JLabel("You have scored: " + score);
+        scored.setBounds(700, 400, 500, 50);
+        scored.setFont(new Font("Serif", Font.BOLD, 30));
+        add(scored);
+
+        double percent = ((double) score / 100) * 100;
+        JLabel percentage = new JLabel("Percentage: " + percent + "%");
+        percentage.setBounds(700, 450, 500, 50);
+        percentage.setFont(new Font("Serif", Font.BOLD, 30));
+        add(percentage);
+
+        JButton play = new JButton("Play Again");
+        play.setBounds(700, 500, 300, 40);
+        play.setFont(new Font("Serif", Font.BOLD, 25));
+        play.setBackground(Color.yellow);
+        play.addActionListener(this);
+        add(play);
+
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent ae2) {
+
+    }
+}
